@@ -4,7 +4,7 @@ Avaliação independente do [CEIA Lumi-4B](https://huggingface.co/ceia-research/
 O Lumi é um NemotronH híbrido (Mamba2 + atenção) que passou por CPT, KD e SFT em PT-BR a partir do
 Nemotron-3-Nano-4B. O Nemotron base entra como controle em todos os experimentos.
 
-Relatório completo: [`relatorios/Lumi-4B_comprimido.pdf`](relatorios/Lumi-4B_comprimido.pdf).
+Relatório completo: [`relatorios/resultados_lumi4B_comprimido.pdf`](relatorios/resultados_lumi4B_comprimido.pdf).
 
 ## Principais resultados
 
