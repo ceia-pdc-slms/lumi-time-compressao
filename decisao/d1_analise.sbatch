@@ -5,10 +5,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/%x-%j.out
-# D1: desacordo entre ordens como sinal de abstenção (protocolo em decisao/README.md do lumi_exps).
-# Só CPU. Roda no container + venv do lumi-decision para usar lumi_decision.metrics do grupo.
-# Submeter de /raid/$USER/lumi-decision:
-#   sbatch --dependency=afterok:<E1> ~/neuroips/lumi/decisao/d1_analise.sbatch [prefixo]
+# D1 (só CPU). Submeter de /raid/$USER/lumi-decision.
 set -euo pipefail
 cd "/raid/$USER/lumi-decision"
 source slurm/config.sh

@@ -1,16 +1,4 @@
-"""E4: o que o treino em PT mudou nos pesos (Lumi - Nemotron) e onde essa mudanca age.
-
-Para cada Linear do decoder:
-  * rel  = ||dW|| / ||W_pai||                      (tamanho da mudanca)
-  * r_L  = sqrt(tr(dW H_L dW^T) / tr(W H_L W^T))   (mudanca relativa da SAIDA com entradas do idioma L,
-           H_L = E[x x^T] das entradas da camada em texto web L, medido no Lumi)
-  * e_k  = fracao de ||dW||^2 nos k maiores valores singulares (k = 16, 64, 256)
-Se r_pt >> r_en, a mudanca do CPT age sobretudo em entradas em portugues: e o que uma calibracao em ingles
-(que pondera os pesos por H_en) trata como pouco importante.
-
-Com --ranks, tambem salva Nemotron + SVD-truncamento de dW no posto r (um "adaptador" de posto r) para avaliar.
-Saidas: results/e4/delta_layers.csv; checkpoints $LUMI_CKPTS/nemo4b__plus-delta-r<r>
-"""
+"""E4: o que o treino em PT mudou nos pesos (Lumi - Nemotron) e onde essa mudanca age."""
 
 from __future__ import annotations
 

@@ -1,11 +1,6 @@
 """D1: desacordo entre ordens como sinal de abstenção (protocolo em decisao/README.md).
 
-Lê as execuções do E1 do lumi-decision (predicoes.jsonl, uma linha por caso x ordem) e compara S1..S4.
-Usa as funções do próprio grupo (lumi_decision.metrics) para temperatura e limiar de S1, e a mesma regra
-de corte para os outros sinais. Roda só dentro do Slurm (slurm/d1_analise.sbatch).
-
-  python decisao/ordem_abstencao.py --runs /raid/$USER/lumi-decision/runs --prefix e1_lumi_27b30f4_nativa \
-      --out decisao/resultados/d1
+  python decisao/ordem_abstencao.py --runs /raid/$USER/lumi-decision/runs --prefix e1_lumi_27b30f4_nativa --out decisao/resultados/d1
 """
 import argparse, json, math
 from collections import defaultdict

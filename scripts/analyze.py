@@ -1,7 +1,5 @@
 """Tabelas e testes pre-registrados do E1 (e qualidade do E2) a partir de results/e1/{eval,tv}.
 
-Bootstrap pareado por item (10 000 reamostragens, por tarefa), IC 95% percentil.
-Saidas em results/e1/: acc.csv, tests.csv, tv.csv, blocks.csv, summary.json
 Uso: python lumi/scripts/analyze.py
 """
 

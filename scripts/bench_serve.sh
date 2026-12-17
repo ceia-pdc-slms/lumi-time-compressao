@@ -1,11 +1,6 @@
 #!/bin/bash
-# Bancada de servico (E2) com o protocolo da sparkbench do CEIA:
-#   512 tokens de entrada -> 256 de saida (ignore_eos), carga fechada de 1 a 128 usuarios.
-# Cliente: `vllm bench serve` (validado a +-7% contra a sparkbench no relatorio da RTX 3060).
-# Potencia: nvidia-smi a cada 200 ms durante cada nivel -> tokens/J.
-#
-# Uso: bash lumi/scripts/bench_serve.sh <nome> <modelo> [args extras do vllm serve...]
-# Saida: lumi/results/e2/bench/<nome>/c<N>.json, power_c<N>.csv, server.log
+# Bancada de serviço do E2 (protocolo da sparkbench: 512 -> 256 tokens, 1 a 128 usuários).
+# Uso: bash lumi/scripts/bench_serve.sh <nome> <modelo> [args do vllm serve...]
 set -uo pipefail
 NAME=$1; MODEL=$2; shift 2
 cd "$(dirname "$0")/.."

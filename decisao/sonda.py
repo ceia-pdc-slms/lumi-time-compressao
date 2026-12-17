@@ -1,16 +1,10 @@
-"""P: sonda linear nos estados internos como sinal de abstenção (protocolo em decisao/README.md).
-
-  extrair (GPU): estados ocultos na posição da leitura -> /raid/$USER/lumi_sonda/{train,calib,dev}.npz + .jsonl
-  analisar (CPU): sonda escolhida por CV no train, limiar no calib, avaliação no dev contra S1.
-Roda só dentro do Slurm (decisao/sonda.sbatch).
-"""
+"""P: sonda linear nos estados internos como sinal de abstenção (protocolo em decisao/README.md)."""
 import argparse, json
 from pathlib import Path
 
 import numpy as np
 
 
-# ----------------------------------------------------------------------------------------------- extração
 def cmd_extrair(a):
     import torch
     import lumi_extra as X
@@ -65,7 +59,6 @@ def cmd_extrair(a):
     (out / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
 
-# ----------------------------------------------------------------------------------------------- análise
 def auroc(score, y):
     from scipy.stats import rankdata
     y = np.asarray(y, bool); n1, n0 = y.sum(), (~y).sum()

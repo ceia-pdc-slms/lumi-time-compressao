@@ -4,11 +4,10 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=128G
-#SBATCH -o /home/user_beatrizalmeida/neuroips/lumi/logs/e3c_%j.log
-# E3c: o efeito da lingua da calibracao em 3 bits (achado principal) com outra semente de calibracao,
-# no Lumi e na Nemotron.
+#SBATCH -o /home/%u/neuroips/lumi/logs/e3c_%j.log
+# E3c: língua da calibração em W3 com outra semente (Lumi e Nemotron).
 set -uo pipefail
-cd /home/user_beatrizalmeida/neuroips/lumi
+cd $HOME/neuroips/lumi
 source env.sh
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 for BASE in $LUMI $NEMO; do

@@ -4,10 +4,10 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=128G
-#SBATCH -o /home/user_beatrizalmeida/neuroips/lumi/logs/e3b_%j.log
-# E3b: variancia entre execucoes do W4A16 real (semente da amostragem de calibracao), PT e EN, com e sem atencao.
+#SBATCH -o /home/%u/neuroips/lumi/logs/e3b_%j.log
+# E3b: variância do W4A16 real entre sementes de calibração.
 set -uo pipefail
-cd /home/user_beatrizalmeida/neuroips/lumi
+cd $HOME/neuroips/lumi
 source env.sh
 R=$LUMI_CKPTS/real; LLMC=/raid/$USER/lumi_tools/venv_llmc/bin/python
 for SEED in 1 2; do

@@ -1,14 +1,6 @@
 """Divergencia por token (estilo GLOD) entre o pai BF16 e um comprimido, separada por idioma.
 
-Teacher forcing nos dois modelos sobre os MESMOS textos; por posicao:
-    tv   = 0.5 * sum_v |p(v) - q(v)|     (softmax cru, T=1)
-    kl   = KL(p || q)
-    flip = argmax p != argmax q
-Corpora (n textos cada, ate L tokens):
-    web_pt / web_en     FineWeb-2 por_Latn / C4 en (texto corrido)
-    mmlu_pt / mmlu_en   os mesmos itens do MMLU nos dois idiomas, no formato de chat da avaliacao
 Saida: $LUMI_RESULTS/e1/tv/<tag>.parquet (uma linha por texto: medias e n de tokens)
-
 Uso: python lumi/scripts/tv_lang.py --parent $LUMI --comp $LUMI_CKPTS/lumi4b__rtn-w4g128 --tag lumi4b__rtn-w4g128
 """
 

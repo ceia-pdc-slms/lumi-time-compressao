@@ -1,8 +1,6 @@
 #!/bin/bash
-# E2, parte llama.cpp: GGUF do Lumi em BF16, Q8_0 e Q4_K_M (sem imatrix, imatrix EN, imatrix PT).
-#   qualidade: KLD/top-1 contra o BF16 em texto PT e EN (llama-perplexity) + multipla escolha via llama-server
-#   velocidade: llama-bench (pp512 / tg256, 1 usuario)
-# Idempotente. Uso: bash lumi/scripts/e2_gguf.sh   (com CUDA_VISIBLE_DEVICES definido)
+# E2 no llama.cpp: GGUF BF16, Q8_0 e Q4_K_M (sem imatrix, imatrix EN e PT). Idempotente.
+# Uso: bash lumi/scripts/e2_gguf.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source env.sh

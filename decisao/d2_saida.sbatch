@@ -6,8 +6,7 @@
 #SBATCH --mem=64G
 #SBATCH --time=08:00:00
 #SBATCH --output=logs/%x-%j.out
-# d2_saida: ver decisao/README.md do lumi_exps. Container + venv do lumi-decision (implementação nativa).
-# Submeter de /raid/$USER/lumi-decision (os logs vão para logs/ de lá).
+# D2. Submeter de /raid/$USER/lumi-decision.
 set -euo pipefail
 cd "/raid/$USER/lumi-decision"
 source slurm/config.sh

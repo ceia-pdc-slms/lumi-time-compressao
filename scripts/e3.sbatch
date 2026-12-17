@@ -4,12 +4,10 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=128G
-#SBATCH -o /home/user_beatrizalmeida/neuroips/lumi/logs/e3_%j.log
-# E3: precisao mista, atencao (4 camadas, 4% dos pesos lineares) em BF16 e o resto quantizado.
-#   real: W4A16 cal. PT sem a atencao (qualidade + velocidade no vLLM)
-#   simulado: GPTQ W3 cal. PT/EN e RTN W4 sem a atencao (qualidade + TV)
+#SBATCH -o /home/%u/neuroips/lumi/logs/e3_%j.log
+# E3: precisão mista, atenção em BF16 e o resto quantizado (real W4A16 e simulado W3/W4).
 set -uo pipefail
-cd /home/user_beatrizalmeida/neuroips/lumi
+cd $HOME/neuroips/lumi
 source env.sh
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 S=scripts; R=$LUMI_CKPTS/real

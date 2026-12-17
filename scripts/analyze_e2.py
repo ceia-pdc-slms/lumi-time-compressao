@@ -1,12 +1,4 @@
-"""Tabelas do E2 (velocidade no vLLM, GGUF no llama.cpp) a partir de results/e2/.
-
-vLLM (protocolo da sparkbench: 512 -> 256, ignore_eos, carga fechada c = 1..128):
-  saida por nivel: tok/s de saida, TTFT/TPOT P50/P99, goodput SLO B (TTFT <= 1 s, TPOT <= 50 ms),
-  potencia media (nvidia-smi a cada 200 ms, so amostras com GPU ocupada) e tokens de saida por joule.
-  teto de banda com 1 usuario: 3,35 TB/s / bytes lidos por passo (pesos + estado), fracao atingida.
-llama.cpp: KLD/top-1/PPL contra o BF16 (llama-perplexity) e pp512/tg256 (llama-bench).
-Saidas em results/e2/: serve.csv, serve_summary.csv, gguf.csv
-"""
+"""Tabelas do E2 (velocidade no vLLM, GGUF no llama.cpp) a partir de results/e2/."""
 
 from __future__ import annotations
 

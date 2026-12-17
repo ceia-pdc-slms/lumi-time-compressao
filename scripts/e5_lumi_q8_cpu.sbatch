@@ -4,11 +4,10 @@
 #SBATCH --cpus-per-task=96
 #SBATCH --mem=64G
 #SBATCH -t 2:00:00
-#SBATCH -o /home/user_beatrizalmeida/neuroips/lumi/logs/e5_lumi_q8_cpu_%j.log
-# Lumi-4B Q8_0 (GGUF) em CPU, mesmo llama-server e flags do Qwen3-4B Q8_0 (comparacao justa para o post).
-# Provas (ENEM, BLUEX, OAB); MMMLU-PT cortado por tempo. Idempotente (eval_mc pula tags prontas).
+#SBATCH -o /home/%u/neuroips/lumi/logs/e5_lumi_q8_cpu_%j.log
+# E5: Lumi Q8_0 (GGUF) em CPU, com as mesmas flags do Qwen3-4B Q8_0. Idempotente.
 set -uo pipefail
-cd /home/user_beatrizalmeida/neuroips/lumi
+cd $HOME/neuroips/lumi
 source env.sh
 export CUDA_VISIBLE_DEVICES=""
 PORT=$((18500 + SLURM_JOB_ID % 400))

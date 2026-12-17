@@ -1,9 +1,5 @@
 """Checkpoint W4A16 REAL (compressed-tensors, kernels Marlin no vLLM) com GPTQ do llm-compressor.
 
-Roda no venv do llm-compressor ($LUMI_TOOLS/venv_llmc), nao no do vLLM.
-Mesma receita do E1 (GPTQ, 4 bits, grupo 128, 128 x 512 tokens de calibracao), mudando so o
-idioma da calibracao: FineWeb-2 por_Latn (pt) ou C4 (en). lm_head e embeddings ficam em bf16.
-
 Uso: python make_w4a16.py --base ceia-research/lumi-4b --cal pt
 Saida: $LUMI_CKPTS/real/<curto>__w4a16-cal<pt|en>/
 """
@@ -59,8 +55,7 @@ def main() -> None:
     t0 = time.time()
     tok = AutoTokenizer.from_pretrained(args.base)
     model = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.bfloat16, device_map="cuda")
-    # hidden_size 3136 = 64 x 49 nao e multiplo de 128: grupo 64 divide todas as Linear (3136, 7680, 12544)
-    # simetrico, como o preset W4A16 (formato padrao dos checkpoints publicados; Marlin no vLLM)
+    # grupo 64: hidden_size 3136 não é múltiplo de 128
     ign = ["lm_head"] + (["re:.*\\.(q|k|v|o)_proj$"] if args.skip_attn else [])
     recipe = GPTQModifier(ignore=ign, dampening_frac=0.01, config_groups={"group_0": {
         "targets": ["Linear"],

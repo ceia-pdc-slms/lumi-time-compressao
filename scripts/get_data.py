@@ -1,14 +1,4 @@
-"""Baixa os dados dos experimentos do Lumi para $LUMI_DATA (padrao /raid/$USER/lumi_data).
-
-Avaliacao (multipla escolha):
-  mmlu_pt.parquet   MMMLU PT-BR (openai/MMMLU), traducao humana do MMLU de teste
-  mmlu_en.parquet   MMLU original (cais/mmlu, all/test), mesma ordem -> pares PT/EN item a item
-  enem.parquet, bluex.parquet, oab.parquet   provas brasileiras (Open PT LLM Leaderboard)
-Texto para TV por token e calibracao:
-  flores_{por,eng}.parquet   FLORES+ devtest, frases paralelas
-  web_pt.parquet             FineWeb-2 por_Latn (shard de teste)
-  web_en.parquet             C4 validation (en), shard local
-"""
+"""Baixa os dados dos experimentos do Lumi para $LUMI_DATA (padrao /raid/$USER/lumi_data)."""
 
 from __future__ import annotations
 

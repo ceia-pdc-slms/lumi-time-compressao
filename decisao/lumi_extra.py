@@ -1,8 +1,5 @@
 """D2 (saída antecipada), D3 (reaproveitar o estado do contexto) e D4 (abstenção com garantia).
 
-Protocolos em decisao/README.md. Usa os casos, prompts, template e backend do lumi-decision (implementação
-nativa do transformers). Roda só dentro do Slurm (decisao/d2_saida.sbatch, d3_estado.sbatch, d4_conformal.sbatch).
-
   python decisao/lumi_extra.py saida    --out DIR [--sources felhen,telepatia]
   python decisao/lumi_extra.py estado   --out DIR
   python decisao/lumi_extra.py conformal --runs RUNS --prefix PREFIX --out DIR
@@ -16,7 +13,6 @@ import numpy as np
 MODEL, REV = "ceia-br/lumi-4b", "27b30f40b930fd05cee5e1c1f8790f70fa5b816d"
 
 
-# ----------------------------------------------------------------------------------------------- comum
 def load_group():
     from lumi_decision import evaluate, prompts
     from lumi_decision.backends import make_backend
@@ -69,7 +65,6 @@ def pad_batch(be, batch_ids):
     return ids, mask, lens
 
 
-# ----------------------------------------------------------------------------------------------- D2
 def cmd_saida(a):
     import torch
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -95,8 +90,7 @@ def cmd_saida(a):
         return lens, final
 
     sources = a.sources.split(",")
-    # 1) tuned lens: ridge afim h_l -> h_L (pré-norma) nas últimas K posições, casos de TREINO (nunca vistos
-    #    pelo modelo congelado e fora da avaliação). Acumula X^T X e X^T Y por camada na GPU.
+    # 1) tuned lens: ridge h_l -> h_L nos casos de treino
     K = a.positions
     XtX = [torch.zeros(d + 1, d + 1, device=be.device) for _ in range(L)]
     XtY = [torch.zeros(d + 1, d, device=be.device) for _ in range(L)]
@@ -252,7 +246,6 @@ def analyze_saida(out, meta, eps=(0.01, 0.02)):
     print(json.dumps(res["politica"], indent=2, ensure_ascii=False))
 
 
-# ----------------------------------------------------------------------------------------------- D3
 def cmd_estado(a):
     """Telepatia: as perguntas de um mesmo estado compartilham o prefixo. Prefill do prefixo comum (LCP dos
     tokens) uma vez e continuação de cada pergunta a partir do cache; confere contra a passada completa."""
@@ -349,7 +342,6 @@ def cmd_estado(a):
     print(json.dumps(summ, indent=2, ensure_ascii=False))
 
 
-# ----------------------------------------------------------------------------------------------- D4
 def cmd_conformal(a):
     """Learn-then-Test (Angelopoulos et al.): limiar com garantia P(risco entre aceitos <= α) >= 1-δ no calib
     (vistas), por teste de sequência fixa com p-valor binomial; aplicado fixo no dev, vistas e reservadas."""
@@ -375,9 +367,7 @@ def cmd_conformal(a):
                 keep = np.array([i["order"] == "canonical" for i in ci]); conf, err = conf[keep], err[keep]
             grid = np.unique(conf)[::-1]
             tau = None
-            # n mínimo para que a rejeição seja possível (k=0): (1-α)^n <= δ. Limiares com menos aceitos não
-            # entram na sequência; a escolha depende só das confianças, não dos erros, e mantém a garantia.
-            # Correção após o job 37939: sem isso a sequência parava no 1º limiar (n=1, p=0,9) e nunca aceitava.
+            # n mínimo para a rejeição ser possível: (1-α)^n <= δ (correção após o job 37939)
             n_min = int(np.ceil(np.log(a.delta) / np.log(1 - a.alpha)))
             for t in grid:  # sequência fixa: do limiar mais alto ao mais baixo, para no primeiro que não rejeita
                 acc = conf >= t; n, k = int(acc.sum()), int(err[acc].sum())

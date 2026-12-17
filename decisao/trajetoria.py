@@ -1,9 +1,7 @@
 """T (trajetória da decisão pelas camadas como sinal de abstenção) e R (rótulos para uma família nova).
-Protocolos em decisao/README.md. Só CPU; roda dentro do Slurm (decisao/traj_rotulos.sbatch).
 
   python decisao/trajetoria.py traj --dump decisao/resultados/d2 --out decisao/resultados/traj
-  python decisao/trajetoria.py rotulos --runs /raid/$USER/lumi-decision/runs --prefix e1_lumi_27b30f4_nativa \
-      --out decisao/resultados/rotulos
+  python decisao/trajetoria.py rotulos --runs /raid/$USER/lumi-decision/runs --prefix e1_lumi_27b30f4_nativa --out decisao/resultados/rotulos
 """
 import argparse, json
 from collections import defaultdict
@@ -22,7 +20,6 @@ def softmax_lp(lp):
     return a / a.sum()
 
 
-# ----------------------------------------------------------------------------------------------- T
 def traj_item(r, lo=30):
     L = len(r["logit"])
     p_ref = softmax_lp(r["ref"])
@@ -126,7 +123,6 @@ def cmd_traj(a):
     print(json.dumps({s: {k: v[k] for k in ("acerto_dev", "l_star_medio", "limiares")} for s, v in res["fontes"].items()}, indent=1))
 
 
-# ----------------------------------------------------------------------------------------------- R
 def ltt(conf, err, alpha, delta):
     """Learn-then-Test, sequência fixa do limiar mais alto ao mais baixo (igual ao D4 corrigido)."""
     from scipy.stats import binom

@@ -6,8 +6,7 @@
 #SBATCH --mem=64G
 #SBATCH --time=04:00:00
 #SBATCH --output=logs/%x-%j.out
-# P: sonda linear nos estados internos (decisao/README.md do lumi_exps). Extração na GPU, análise na CPU.
-# Submeter de /raid/$USER/lumi-decision.  Pular a extração já feita: sbatch ... sonda.sbatch analisar
+# P: sonda linear. Submeter de /raid/$USER/lumi-decision; 'analisar' pula a extração.
 set -euo pipefail
 cd "/raid/$USER/lumi-decision"
 source slurm/config.sh

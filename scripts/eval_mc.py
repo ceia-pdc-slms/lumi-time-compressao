@@ -1,12 +1,5 @@
 """Avaliacao de multipla escolha com vLLM, thinking desligado (como o model card do Lumi exige).
 
-Prompt de chat zero-shot; a resposta e a letra de maior logprob no 1o token gerado (top-20).
-Se nenhuma letra valida aparece no top-20, o item conta como erro (coluna `miss`).
-
-Tarefas:
-  mmlu_pt / mmlu_en   MMMLU PT-BR e MMLU original: os MESMOS 14 042 itens nos dois idiomas
-  enem, bluex, oab    provas brasileiras (sem itens anulados)
-
 Saida: $LUMI_RESULTS/e1/eval/<tag>.parquet  (uma linha por item; probabilidades das letras)
 Uso:  python lumi/scripts/eval_mc.py --model <repo ou dir> --tag lumi4b__bf16 [--tasks ...] [--limit N]
 """

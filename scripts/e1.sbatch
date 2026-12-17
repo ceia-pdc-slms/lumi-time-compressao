@@ -4,11 +4,10 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=128G
-#SBATCH -o /home/user_beatrizalmeida/neuroips/lumi/logs/e1_%j.log
-# E1: quantizacao do Lumi e do Nemotron base, qualidade por idioma (MC) e TV por token.
-# Idempotente: cada etapa pula o que ja existe.
+#SBATCH -o /home/%u/neuroips/lumi/logs/e1_%j.log
+# E1: Lumi e Nemotron quantizados, qualidade por idioma e TV por token. Idempotente.
 set -euo pipefail
-cd /home/user_beatrizalmeida/neuroips/lumi
+cd $HOME/neuroips/lumi
 source env.sh
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 S=scripts
@@ -27,7 +26,6 @@ for BASE in $LUMI $NEMO; do
     $PY $S/quantize.py --base $BASE $SP
     [ -f $LUMI_RESULTS/e1/eval/$T.parquet ] || $PY $S/eval_mc.py --model $C --tag $T --gpu-mem 0.6
     $PY $S/tv_lang.py --parent $BASE --comp $C --tags $T --bs 1
-    # cota do /raid: o checkpoint simulado (7,5 GB) nao e mais necessario; fica so o lumi_meta.json
     rm -f $C/model*.safetensors
   done
 done

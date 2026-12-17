@@ -4,10 +4,10 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
-#SBATCH -o /home/user_beatrizalmeida/neuroips/lumi/logs/e2b_%j.log
+#SBATCH -o /home/%u/neuroips/lumi/logs/e2b_%j.log
 # E2b: so a velocidade do llama.cpp (llama-bench), que o E2 pulou por um erro no kill do servidor.
 set -uo pipefail
-cd /home/user_beatrizalmeida/neuroips/lumi
+cd $HOME/neuroips/lumi
 source env.sh
 echo "=== GPU $CUDA_VISIBLE_DEVICES $(nvidia-smi --query-gpu=name,memory.used,utilization.gpu --format=csv,noheader) $(date)"
 LC=/raid/$USER/lumi_tools/llama.cpp/build/bin; G=/raid/$USER/lumi_tools/gguf; OUT=$LUMI_RESULTS/e2/gguf

@@ -1,16 +1,6 @@
 """Checkpoints comprimidos SIMULADOS (pesos desquantizados em bf16) do Lumi e do Nemotron base.
 
-Mesmo pipeline do GLOD/neuroips (scripts/make_compressed.py), com duas extensoes:
-  * idioma da calibracao: C4 (en, como no GLOD) ou FineWeb-2 por_Latn (pt);
-  * quantizar so um tipo de bloco do hibrido NemotronH: Mamba2 (in/out_proj),
-    MLP (up/down_proj) ou atencao (q/k/v/o_proj).
-Embeddings, lm_head, conv1d e parametros do SSM (A, D, dt) ficam em bf16, como nos
-quantizadores usados na pratica.
-
 Spec:  <metodo>-w<bits>g<grupo>[-cal<en|pt>][-<only|skip><mamba|mlp|attn>]
-       metodo in {rtn, gptq, awq}; rtn ignora -cal.
-Ex.:   rtn-w4g128   gptq-w3g128-calpt   rtn-w3g128-onlymamba
-
 Uso: python lumi/scripts/quantize.py --base $LUMI gptq-w4g128-calen gptq-w4g128-calpt
 Saida: $LUMI_CKPTS/<base_curto>__<spec>/
 """

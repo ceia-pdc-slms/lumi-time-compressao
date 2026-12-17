@@ -1,8 +1,5 @@
 """Relatorio E1 + E2 do Lumi-4B (HTML -> PDF), no formato dos relatorios da sparkbench.
 
-Le results/e1/{acc,tests,tv}.csv e results/e2/{serve,serve_summary,gguf,quality_tests,acc_common_items}.csv,
-gera as figuras (SVG embutido) e escreve relatorios/lumi4b_compressao.{html,pdf}.
-O texto interpretativo fica em relatorios/texto.py (dicionario TXT), separado dos numeros.
 Uso: python lumi/scripts/make_report.py   (venv com matplotlib e playwright)
 """
 
@@ -80,7 +77,6 @@ def kpi(tiles: list[tuple[str, str, str]]) -> str:
     return f'<div class="kpis">{t}</div>'
 
 
-# ---------------------------------------------------------------- figuras E2
 def fig_throughput(s: pd.DataFrame) -> str:
     fig, axs = plt.subplots(1, 3, figsize=(10.2, 2.9))
     for v in ("bf16", "fp8", "w4a16", "nemo-bf16"):
@@ -131,7 +127,6 @@ def fig_frontier(points: list[tuple[str, float, float, str]]) -> str:
     return svg(fig)
 
 
-# ---------------------------------------------------------------- figuras E1
 def fig_drops(acc: pd.DataFrame, specs: list[str], names: dict[str, str]) -> str:
     fig, axs = plt.subplots(1, 2, figsize=(10.2, 3.0), sharey=True)
     for a, base, tit in zip(axs, ("lumi4b", "nemo4b"), ("Lumi-4B", "Nemotron-3-Nano-4B base")):

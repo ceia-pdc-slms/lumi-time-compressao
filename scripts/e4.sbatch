@@ -4,11 +4,10 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=160G
-#SBATCH -o /home/user_beatrizalmeida/neuroips/lumi/logs/e4_%j.log
-# E4: onde o treino em PT mudou os pesos e se a mudanca cabe num adaptador de posto baixo.
-# posto 0 = Lumi com as Linear do pai (so normas/embeddings/Mamba A,D,conv do Lumi): controle
+#SBATCH -o /home/%u/neuroips/lumi/logs/e4_%j.log
+# E4: onde o treino em PT mudou os pesos e se cabe num adaptador de posto baixo.
 set -uo pipefail
-cd /home/user_beatrizalmeida/neuroips/lumi
+cd $HOME/neuroips/lumi
 source env.sh
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 $PY scripts/delta.py --ranks 0 16 64 256

@@ -5,8 +5,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/%x-%j.out
-# T (trajetória pelas camadas) e R (rótulos para família nova); protocolos em decisao/README.md. Só CPU.
-# Submeter de /raid/$USER/lumi-decision:  sbatch ~/neuroips/lumi/decisao/traj_rotulos.sbatch
+# T e R (só CPU). Submeter de /raid/$USER/lumi-decision.
 set -uo pipefail
 cd "/raid/$USER/lumi-decision"
 source slurm/config.sh

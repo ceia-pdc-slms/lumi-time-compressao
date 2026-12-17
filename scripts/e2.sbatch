@@ -4,11 +4,10 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=128G
-#SBATCH -o /home/user_beatrizalmeida/neuroips/lumi/logs/e2_%j.log
-# E2: Lumi em formatos reais (vLLM: BF16, FP8, FP8+KV FP8, W4A16 PT/EN; llama.cpp: GGUF).
-# Qualidade com a avaliacao do E1 e velocidade com o protocolo da sparkbench. Idempotente.
+#SBATCH -o /home/%u/neuroips/lumi/logs/e2_%j.log
+# E2: Lumi em formatos reais (vLLM e GGUF), qualidade e velocidade. Idempotente.
 set -uo pipefail
-cd /home/user_beatrizalmeida/neuroips/lumi
+cd $HOME/neuroips/lumi
 source env.sh
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 S=scripts
